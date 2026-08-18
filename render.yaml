@@ -1,0 +1,56 @@
+# ============================================================
+# Render Blueprint - ExtraXiters Discord Bot (long-running worker)
+# ============================================================
+# This deploys the OPTIONAL long-running Discord bot to Render.
+# The website + API + cron auto-purge live on Vercel (separate project).
+#
+# How to use:
+#   1. Push the extraxiters-bot/ folder to a GitHub repo
+#   2. Go to https://render.com/blueprints
+#   3. New Blueprint → select your repo
+#   4. Render reads this file and creates the service
+#   5. After creation, fill in the secrets in the Environment tab
+#      (see .env.example for the full list)
+#   6. Render auto-deploys
+# ============================================================
+
+services:
+  - type: web
+    name: extraxiters-bot
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: .
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Required secrets — fill these in the Render dashboard
+      - key: BOT_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: REDIRECT_URI
+        sync: false
+      - key: WEBSITE_URL
+        sync: false
+      - key: FIREBASE_DB_SECRET
+        sync: false
+      # Optional
+      - key: LOG_CHANNEL_ID
+        sync: false
+      # Pre-configured (don't change)
+      - key: FIREBASE_DB_URL
+        value: https://extraxiters-42bcb-default-rtdb.asia-southeast1.firebasedatabase.app
+      - key: KEEPALIVE_ENABLED
+        value: "true"
+      - key: KEEPALIVE_INTERVAL_MINUTES
+        value: "4"
+      # PORT is auto-injected by Render
+      # RENDER_EXTERNAL_URL is auto-injected by Render
